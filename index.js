@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Linux.SB 扩展主题
 // @namespace    https://linux.sb/
-// @version      1.3.0
+// @version      1.3.1
 // @description  为 Linux.SB 增加多个可切换的完整主题
 // @author       Codex
 // @license      MIT
@@ -247,6 +247,11 @@
           padding: 0 14px 12px;
         }
 
+        .main-panel > .topic-form-panel {
+          margin: 0;
+          padding: 12px 14px;
+        }
+
         .topic-post-list > .post-entry {
           border-radius: var(--radius-sm);
           transition: background-color var(--transition-normal);
@@ -263,6 +268,10 @@
 
           .main-panel > .post-list {
             padding: 0 10px 8px;
+          }
+
+          .main-panel > .topic-form-panel {
+            padding: 8px 10px;
           }
         }
       `,
@@ -343,6 +352,11 @@
           padding: 0 14px 12px;
         }
 
+        .main-panel > .topic-form-panel {
+          margin: 0;
+          padding: 12px 14px;
+        }
+
         .topic-post-list > .post-entry {
           border-radius: var(--radius-sm);
           transition: background-color var(--transition-normal);
@@ -359,6 +373,10 @@
 
           .main-panel > .post-list {
             padding: 0 10px 8px;
+          }
+
+          .main-panel > .topic-form-panel {
+            padding: 8px 10px;
           }
         }
       `,
@@ -493,6 +511,11 @@
         padding: 0 14px 12px;
       }
 
+      .main-panel > .topic-form-panel {
+        margin: 0;
+        padding: 12px 14px;
+      }
+
       .topic-post-list > .post-entry {
         border-radius: var(--radius-sm);
         transition: background-color var(--transition-normal);
@@ -509,6 +532,10 @@
 
         .main-panel > .post-list {
           padding: 0 10px 8px;
+        }
+
+        .main-panel > .topic-form-panel {
+          padding: 8px 10px;
         }
       }
     `;
