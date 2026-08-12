@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Linux.SB 扩展主题
 // @namespace    https://linux.sb/
-// @version      1.3.1
+// @version      1.4.0
 // @description  为 Linux.SB 增加多个可切换的完整主题
 // @author       Codex
 // @license      MIT
@@ -677,6 +677,39 @@
     return input;
   }
 
+  function isHexColor(value) {
+    return /^#[\da-f]{6}$/i.test(value.trim());
+  }
+
+  function createVariableInput(variableName, value) {
+    const textInput = createTextInput(`variable:${variableName}`, value);
+
+    if (!isHexColor(value)) {
+      return textInput;
+    }
+
+    const container = document.createElement('div');
+    container.className = 'userscript-theme-color-input';
+
+    const colorInput = document.createElement('input');
+    colorInput.type = 'color';
+    colorInput.value = value;
+    colorInput.setAttribute('aria-label', `${variableName} 颜色选择器`);
+
+    colorInput.addEventListener('input', () => {
+      textInput.value = colorInput.value;
+    });
+
+    textInput.addEventListener('input', () => {
+      if (isHexColor(textInput.value)) {
+        colorInput.value = textInput.value;
+      }
+    });
+
+    container.append(colorInput, textInput);
+    return container;
+  }
+
   function createCustomThemeEditor() {
     const config = getCustomThemeConfig();
     const editor = document.createElement('form');
@@ -709,7 +742,7 @@
       fields.className = 'userscript-theme-fields';
 
       for (const variableName of group.names) {
-        const input = createTextInput(`variable:${variableName}`, config.variables[variableName]);
+        const input = createVariableInput(variableName, config.variables[variableName]);
         fields.append(createField(variableName, input));
       }
 
@@ -934,6 +967,20 @@
 
       .userscript-theme-field input {
         min-width: 0;
+      }
+
+      .userscript-theme-color-input {
+        display: grid;
+        grid-template-columns: 42px minmax(0, 1fr);
+        gap: 6px;
+        min-width: 0;
+      }
+
+      .userscript-theme-color-input input[type="color"] {
+        width: 42px;
+        height: 34px;
+        padding: 2px;
+        cursor: pointer;
       }
 
       .userscript-theme-editor-actions {
